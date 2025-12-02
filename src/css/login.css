@@ -1,0 +1,76 @@
+/* Make sure nothing constrains width weirdly */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* Full-bleed background */
+html, body { height: 100%; margin: 0; }
+
+body {
+  background-image: url("../assets/eth5.jpg") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  background-color: rgba(0, 0, 0, 0.35) !important;
+  background-blend-mode: overlay !important;
+  display: flex;                 /* center the shell */
+  align-items: center;
+  justify-content: center;
+  color: #f8f9fa;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+}
+
+/* Single, predictable wrapper (NO Bootstrap grid here) */
+.login-shell {
+  width: min(92vw, 420px);       /* responsive max width */
+  margin: 6vh auto;
+}
+
+/* Glass card */
+.auth-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 1rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Text over glass */
+.auth-card h1 { color: #fff; font-weight: 600; }
+.auth-card p,
+label { color: #f8f9fa !important; }
+
+/* Inputs readable on glass */
+.form-control {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #212529;
+  border-radius: 0.5rem;
+}
+.form-control::placeholder { color: rgba(33, 37, 41, 0.55); }
+
+/* Button pop */
+.btn-primary {
+  background: rgba(0, 123, 255, 0.95) !important;
+  border: 0 !important;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.45);
+  transition: 0.2s ease;
+}
+.btn-primary:hover { opacity: 0.95; }
+
+/* Footer text */
+.powered {
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+/* Small screens */
+@media (max-width: 576px) {
+  .auth-card { border-radius: 0.875rem; }
+}

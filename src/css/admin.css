@@ -1,0 +1,81 @@
+/* 1) Full-bleed background (wins even if Bootstrap adds defaults elsewhere) */
+html, body {
+  height: 100%;
+}
+
+body {
+  background-image: url("../assets/eth5.jpg") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  background-color: rgba(0, 0, 0, 0.35) !important;
+  background-blend-mode: overlay !important;
+  color: #f8f9fa;
+}
+
+/* 2) Truly transparent header (kill any residual color on header OR its children) */
+header, header * {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+header { text-align: center; padding: 1.25rem 0 0.5rem; }
+
+/* 3) Clean, aligned column layout for all cards */
+main.container {
+  max-width: 980px;
+  margin: 1rem auto 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem; /* consistent vertical rhythm */
+}
+
+/* 4) Glass cards (override any Bootstrap background) */
+.card {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  color: #f8f9fa;
+  overflow: hidden; /* ensure rounded header corners show */
+}
+
+/* Header bar tint for card sections */
+.card-header {
+  background: rgba(0, 0, 0, 0.45) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+
+/* Inputs readable on glass */
+.form-control {
+  background: rgba(255,255,255,0.9);
+}
+
+/* Buttons */
+.btn-primary {
+  background: rgba(0, 123, 255, 0.95) !important;
+  border: 0 !important;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.45);
+}
+.btn-success {
+  background: rgba(25, 135, 84, 0.95) !important;
+  border: 0 !important;
+  box-shadow: 0 0 10px rgba(25, 135, 84, 0.45);
+}
+
+/* Table text on glass */
+.table {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+/* Small screens: maintain spacing but keep alignment */
+@media (max-width: 768px) {
+  main.container { padding: 0 1rem; }
+  .card { border-radius: 0.875rem; }
+}

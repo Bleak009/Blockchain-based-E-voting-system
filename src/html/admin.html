@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin • DApp Voting</title>
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- Admin styles (cache-busted) -->
+  <link rel="stylesheet" href="css/admin.css?v=3" />
+</head>
+
+<!-- NOTE: removed class="bg-light" to allow translucent background -->
+<body>
+  <!-- Transparent header (no bg-white/border-bottom classes) -->
+  <header class="py-4">
+    <div class="container">
+      <h1 class="h4 mb-1">Admin Portal</h1>
+      <p class="text-secondary mb-0">Decentralized Voting — Ethereum</p>
+    </div>
+  </header>
+
+  <main class="container my-4">
+    <!-- Add Candidate -->
+    <section class="card shadow-sm mb-4">
+      <div class="card-header">
+        <h6 class="h6 mb-0">Add Candidate</h6>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="name" class="form-label">Name</label>
+            <input id="name" type="text" class="form-control" name="name" placeholder="Candidate name" autocomplete="off" />
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="party" class="form-label">Party</label>
+            <input id="party" type="text" class="form-control" name="party" placeholder="Candidate party" />
+          </div>
+        </div>
+        <div class="mt-3">
+          <input id="addCandidate" type="submit" name="submit" value="Add Candidate" class="btn btn-primary" />
+        </div>
+        <p id="candidateMessage" class="mt-2 small text-muted"></p>
+      </div>
+    </section>
+
+    <!-- Define Voting Dates -->
+    <section class="card shadow-sm mb-4">
+      <div class="card-header">
+        <h6 class="h6 mb-0">Define Voting Dates</h6>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="startDate" class="form-label">Start date</label>
+            <input id="startDate" type="date" class="form-control" />
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="endDate" class="form-label">End date</label>
+            <input id="endDate" type="date" class="form-control" />
+          </div>
+        </div>
+        <div class="mt-3">
+          <input id="addDate" type="submit" name="submit" value="Define Dates" class="btn btn-primary" />
+        </div>
+        <p id="dateMessage" class="mt-2 small text-muted"></p>
+      </div>
+    </section>
+
+    <!-- Election Results -->
+    <section class="card shadow-sm">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h6 class="h6 mb-0">Election Results</h6>
+        <button id="showResults" type="button" class="btn btn-success">Show Results</button>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-striped align-middle mb-0" id="resultsTable" style="display: none;">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Party</th>
+                <th scope="col">Votes</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- jQuery (required for app.js) -->
+  <script
+    src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Your bundle (unchanged path) -->
+  <script src="dist/app.bundle.js" type="module"></script>
+</body>
+</html>
